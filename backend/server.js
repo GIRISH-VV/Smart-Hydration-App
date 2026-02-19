@@ -10,6 +10,9 @@ import waterRoutes from './routes/waterLogRoutes.js'
 import reminderRoutes from './routes/reminderRoutes.js'
 import analyticsRoutes from './routes/analyticsRoutes.js'
 import './cron/reminderCron.js';
+import swaggerUi from 'swagger-ui-express';
+import { swaggerSpec } from './swagger/index.js';
+
 
 dotenv.config()
 await connectDB()
@@ -25,18 +28,7 @@ app.use(
   })
 );
 
-app.use(
-  session({                           //Encrypt and sign session ID
-    secret: process.env.SESSION_SECRET,
-    resave: false,                    //Don’t save session again if nothing changed.
-    saveUninitialized: false,         //Don’t create session until something stored.
-    cookie: {
-      httpOnly: true,
-      secure: false, 
-      maxAge: 24 * 60 * 60 * 1000
-    }
-  })
-);
+
 app.get('/', (req, res) => {
   res.send('API is running...')
 })  
@@ -45,6 +37,7 @@ app.use('/api/user', userRoutes)
 app.use('/api/water',waterRoutes)
 app.use('/api/analytics',analyticsRoutes)
 app.use('/api/reminder',reminderRoutes)
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 const PORT = process.env.PORT || 5000
 
