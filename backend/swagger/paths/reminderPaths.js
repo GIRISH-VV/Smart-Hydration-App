@@ -59,6 +59,7 @@ export const reminderPaths = {
       responses: {
         200: { description: "Reminder saved" },
         400: { description: "Validation error" },
+        401: { description: "Unauthorized (missing, expired, or invalid token)" },
       },
     },
   },
@@ -69,6 +70,8 @@ export const reminderPaths = {
       security: [{ bearerAuth: [] }],
       responses: {
         200: { description: "Reminder details" },
+        404: { description: "Reminder not found" },
+        401: { description: "Unauthorized (missing, expired, or invalid token)" },
       },
     },
   },
@@ -96,6 +99,8 @@ export const reminderPaths = {
       responses: {
         200: { description: "Reminder pause state updated" },
         400: { description: "Validation error" },
+        404: { description: "Reminder not found" },
+        401: { description: "Unauthorized (missing, expired, or invalid token)" },
       },
     },
   },
@@ -119,32 +124,8 @@ export const reminderPaths = {
       },
       responses: {
         200: { description: "Sleep mode updated" },
-      },
-    },
-  },
-  "/api/reminder/fcm-token": {
-    put: {
-      tags: ["Reminder"],
-      summary: "Save FCM token for reminder notifications",
-      security: [{ bearerAuth: [] }],
-      requestBody: {
-        required: true,
-        content: {
-          "application/json": {
-            schema: {
-              type: "object",
-              properties: {
-                token: { type: "string" },
-              },
-              required: ["token"],
-            },
-          },
-        },
-      },
-      responses: {
-        200: { description: "FCM token saved" },
-        400: { description: "Token is required" },
         404: { description: "Reminder not found" },
+        401: { description: "Unauthorized (missing, expired, or invalid token)" },
       },
     },
   },

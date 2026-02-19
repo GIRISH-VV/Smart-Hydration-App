@@ -47,14 +47,40 @@ export const refreshAccessToken = async (req, res) => {
 
 export const registerUser = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const {
+      name,
+      email,
+      password,
+      weight,
+      height,
+      age,
+      gender,
+      activityLevel,
+      climate,
+      lifestyle,
+      dailyGoal,
+      unit,
+      pregnant,
+      breastfeeding,
+    } = req.body;
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
     await User.create({
       name,
       email,
-      password: hashedPassword
+      password: hashedPassword,
+      height,
+      age,
+      weight,
+      gender,
+      activityLevel,
+      climate,
+      lifestyle,
+      dailyGoal,
+      unit,
+      pregnant,
+      breastfeeding,
     });
 
     res.status(201).json({
@@ -94,7 +120,6 @@ export const loginUser = async (req, res) => {
         id: user._id,
         name: user.name,
         email: user.email,
-        role: user.role,
         dailyGoal: user.dailyGoal,
       },
     });

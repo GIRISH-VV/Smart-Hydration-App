@@ -24,7 +24,15 @@ export const authPaths = {
                 climate: { type: "string", enum: ["Moderate", "Hot", "Cold"] },
                 lifestyle: {
                   type: "string",
-                  enum: ["Athlete", "Office Worker", "Outdoor Worker", "Senior"],
+                  enum: [
+                    "Standard",
+                    "Athlete",
+                    "Office Worker",
+                    "Outdoor Worker",
+                    "Senior",
+                    "Senior citizen",
+                    "Senior Citizen",
+                  ],
                 },
                 unit: { type: "string", enum: ["ml", "oz"] },
                 pregnant: { type: "boolean" },
@@ -59,7 +67,6 @@ export const authPaths = {
                 properties: {
                   success: { type: "boolean", example: true },
                   message: { type: "string", example: "User registered successfully" },
-                  userId: { type: "string", example: "67b2f3a9d8a9c12c6f44a111" },
                 },
               },
             },
@@ -106,6 +113,70 @@ export const authPaths = {
       },
     },
   },
+  "/api/auth/refresh": {
+    post: {
+      tags: ["Auth"],
+      summary: "Refresh access token",
+      requestBody: {
+        required: true,
+        content: {
+          "application/json": {
+            schema: {
+              type: "object",
+              properties: {
+                refreshToken: { type: "string" },
+              },
+              required: ["refreshToken"],
+            },
+          },
+        },
+      },
+      responses: {
+        200: {
+          description: "New access token generated",
+          content: {
+            "application/json": {
+              schema: {
+                type: "object",
+                properties: {
+                  success: { type: "boolean", example: true },
+                  accessToken: { type: "string" },
+                },
+              },
+            },
+          },
+        },
+        401: {
+          description: "Refresh token missing",
+          content: {
+            "application/json": {
+              schema: {
+                type: "object",
+                properties: {
+                  success: { type: "boolean", example: false },
+                  message: { type: "string", example: "Refresh token required" },
+                },
+              },
+            },
+          },
+        },
+        403: {
+          description: "Invalid or expired refresh token",
+          content: {
+            "application/json": {
+              schema: {
+                type: "object",
+                properties: {
+                  success: { type: "boolean", example: false },
+                  message: { type: "string", example: "Invalid or expired refresh token" },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  },
   "/api/auth/login": {
     post: {
       tags: ["Auth"],
@@ -143,7 +214,7 @@ export const authPaths = {
                       name: { type: "string" },
                       email: { type: "string", format: "email" },
                       role: { type: "string", nullable: true },
-                      dailyGoal: { type: "number" },
+                      dailyGoal: { type: "string", nullable: true },
                     },
                   },
                 },
